@@ -51,7 +51,7 @@ int activation_flag:= indicates what kind of activation you want to apply. These
 
 float dropout_threshold:= is the threshold used during the dropout.
 
-## Structure of fully-connected
+## Structure of fully-connected layer
 
 ```
 typedef struct fcl { //fully-connected-layers
@@ -81,3 +81,6 @@ You can access to each parameter with fcl* your_name_fcl_structure->param, the c
 indicate the dimension of that vector.
 
 The weights are the effective weights of the layer, same for the biases, each other vector is used for the feed forward, backpropagation and gradient descent.
+
+If you want to access to the result after the activation function it is stored in post_activation vector,
+otherwise if you want to access to the result before the activation function it is store in pre_activation vector
