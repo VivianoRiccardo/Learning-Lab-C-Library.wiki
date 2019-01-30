@@ -102,3 +102,35 @@ To Load you fcl* layer:
 ```
 fcl* load_fcl(FILE* fr)
 ```
+
+# Convolutional Layers
+
+This kind of layers are very adaptable layers. According to your flags it can compute the convolution or not, the local response normalization or not, the pooling or not. after the convolution can be applied padding or not, after the pooling can be applied padding or not.
+
+## Initialization of Convolutional Layers:
+
+```
+cl* convolutional(int channels, int input_rows, int input_cols, int kernel_rows, int kernel_cols, int n_kernels, int stride1_rows, int stride1_cols, int padding1_rows, int padding1_cols, int stride2_rows, int stride2_cols, int padding2_rows, int padding2_cols, int pooling_rows, int pooling_cols, int normalization_flag, int activation_flag, int pooling_flag, int layer, int convolutional_flag)
+```
+
+int channels:= it indicates the channels of the input layer respect to this layer
+int input_rows:= indicates the rows of the input layer respect to this layer
+int input_cols:= indicates the columns of the input layer respect to this layer
+int kernel_rows:= is the number of rows of each kernel of this layer, if you use this layer only for pooling
+then kernel_rows can be set to each number you wish
+int kernel_cols:= same of kernel_rows but for the columns of the kernels
+int n_kernels:= is the number of kernels indicates the depth of the current layer. If you use only pooling
+then n_kernels must be set = to channels
+int stride1_rows:= indicates the stride used for the rows during the convolution, it must be = to stride1_cols
+int padding1_rows:= is the padding used for the rows after the convolution it must be set = to padding1_cols
+int stride2_rows:= is the stride for the rows used during the pooling it must be set = to stride2_cols
+int padding2_rows:= is the padding for the rows used after the pooling it must be set = to padding2_cols
+int pooling_rows:= is the pooling dimension used for the rows
+int pooling_cols:= is the pooling dimension used for the cols
+int normalization_flag:= can be set as NO_NORMALIZATION or LOCAL_RESPONSE_NORMALIZATION
+int activation_flag:= can be set with all the activation we saw before except for softmax
+int pooling_flag:= can be set as NO_POOLING, MAX_POOLING, AVARAGE_POOLING
+int layer:= is the position of this layer inside the network
+int convolutional_flag:= can be set as NO_CONVOLUTION, CONVOLUTION
+
+For the padding, the padding parameters indicate extra dimension per row and column of the output matrix. this extra dimension will be filled with 0s. So for example if i have an output matrix 2x2 with padding = 1 it will be 4x4 with padding = 2 will be 6x6 and so on...
