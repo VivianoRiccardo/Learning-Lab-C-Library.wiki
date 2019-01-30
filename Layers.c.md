@@ -39,7 +39,7 @@ I used a threshold of 0.3 during the training. I will set the dropout flag to DR
 i will create a new threshold parameter 1-0.3 = 0.7. So, during the test phase i will set the dropout flag
 to DROPOUT_TEST and dropout threshold to 0.7.
 
-int activation_flag:= indicates what kind of activation you want to apply. These are the activation can be applied for now:
+int activation_flag:= indicates what kind of activation you want to apply. These are the activation that can be applied for now:
 ```
 #define NO_ACTIVATION 0
 #define SIGMOID 1
@@ -83,4 +83,22 @@ indicate the dimension of that vector.
 The weights are the effective weights of the layer, same for the biases, each other vector is used for the feed forward, backpropagation and gradient descent.
 
 If you want to access to the result after the activation function it is stored in post_activation vector,
-otherwise if you want to access to the result before the activation function it is store in pre_activation vector
+otherwise if you want to access to the result before the activation function it is stored in pre_activation vector
+
+## Free the space allocated by fully-connected layer, and save fully connected layer
+
+If you want to deallocate the space occupied by the fully connected layer you can do that with 
+```
+void free_fully_connected(fcl* f)
+```
+
+If you want to save you fully connected layer in a .bin file, you can do that with:
+```
+void save_fcl(fcl* f, int n)
+```
+
+The f layer will be save on a file named as n.bin where n is a number that will be converted in string format.
+To Load you fcl* layer:
+```
+fcl* load_fcl(FILE* fr)
+```
