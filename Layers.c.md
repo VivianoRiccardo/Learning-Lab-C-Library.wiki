@@ -92,7 +92,7 @@ If you want to deallocate the space occupied by the fully connected layer you ca
 void free_fully_connected(fcl* f)
 ```
 
-If you want to save you fully connected layer in a .bin file, you can do that with:
+If you want to save your fully connected layer in a .bin file, you can do that with:
 ```
 void save_fcl(fcl* f, int n)
 ```
@@ -202,3 +202,21 @@ If there is no convolution (convolutional_flag = NO_CONVOLUTION) then:
 rows2 = ((input_rows-pooling_rows)/stride2_rows +1 + 2*padding2_rows)
 
 cols2 = ((input_cols-pooling_cols)/stride2_cols +1 + 2*padding2_cols)
+
+## Free the space allocated by Convolutional layer, and save Convolutional layer
+
+If you want to deallocate the space occupied by the Convolutional layer you can do that with 
+```
+void free_convolutional(cl* c)
+```
+
+If you want to save your convolutional layer in a .bin file, you can do that with:
+```
+void save_cl(cl* c, int n)
+```
+
+The c layer will be saved on a file named as n.bin where n is a number that will be converted in string format.
+To Load you cl* layer:
+```
+cl* load_cl(FILE* fr)
+```
