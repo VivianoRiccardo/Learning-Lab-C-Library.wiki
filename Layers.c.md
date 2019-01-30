@@ -39,7 +39,7 @@ I used a threshold of 0.3 during the training. I will set the dropout flag to DR
 i will create a new threshold parameter 1-0.3 = 0.7. So, during the test phase i will set the dropout flag
 to DROPOUT_TEST and dropout threshold to 0.7.
 
-int activation_flag:= indicates what kind of activation you want to apply. This are the activation can be applied for now:
+int activation_flag:= indicates what kind of activation you want to apply. These are the activation can be applied for now:
 ```
 #define NO_ACTIVATION 0
 #define SIGMOID 1
@@ -50,3 +50,34 @@ int activation_flag:= indicates what kind of activation you want to apply. This 
 ```
 
 float dropout_threshold:= is the threshold used during the dropout.
+
+## Structure of fully-connected
+
+```
+typedef struct fcl { //fully-connected-layers
+    int input,output,layer,dropout_flag;//dropout flag = 1 if dropout must be applied
+    int activation_flag; // activation flag = 0 -> no activation, flag = 1 -> sigmoid, = 2 -> relu, = 3 -> softmax, 4->tanhh
+    float* weights;// output*input
+    float* d_weights;// output*input
+    float* d1_weights;// output*input
+    float* d2_weights;// output*input
+    float* biases; //output
+    float* d_biases; //output
+    float* d1_biases; //output
+    float* d2_biases; //output
+    float* pre_activation; //output
+    float* post_activation; //output
+    float* dropout_mask;//output
+    float* dropout_temp;//output
+    float* temp;//output
+    float* temp3;//output
+    float* temp2;//input
+    float* error2;//input
+    float dropout_threshold;
+} fcl;
+```
+
+You can access to each parameter with fcl* your_name_fcl_structure->param, the comments next to each vector parameter
+indicate the dimension of that vector.
+
+The weights are the effective weights of the layer, same for the biases, each other vector is used for the feed forward, backpropagation and gradient descent.
