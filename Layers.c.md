@@ -1,0 +1,52 @@
+In the current version of learning lab (30/1/2019) there are 4 types of different layers you can build:
+
+- Fully-Connected layers
+- Convolutional layers
+- Residual layers
+- Batch normalized layers
+
+# Fully-connected layers:
+
+In this type of layer you have some input neurons, some output neurons and output and input neurons 
+are connected by weights. Each output neuron is connected to each input neuron, each connection is a weight saved
+as a float number. Furthermore each output neuron has a bias always as float number.
+
+## Initialization of Fully-Connected layer:
+
+```
+fcl* fully_connected(int input, int output, int layer, int dropout_flag, int activation_flag, float dropout_threshold)
+```
+
+int input:= is the number of input neurons of this layer
+
+int output:= is the number of output neurons of this layer
+
+int layer:= is a index => [0,N] that indicates which position is occupied by this layer
+
+For example:
+
+layer = 0 this layer is the first layer of the network, layer = n this layer is in the position n +1 in the network. 
+
+int dropout_flag:= This parameter can be set as NO_DROPOUT, DROPOUT, DROPOUT_TEST.
+
+If it is set to DROPOUT, then after this layer there will be not a dropout, if is set to DROPOUT then during the training there is a dropout_threshold% (last parameter of fully-connected) that a neuron will not be considered,
+if it is set to DROPOUT_TEST then during you test phase the outputs coming from this layer will be shifted by
+dropout_threshold.
+
+For example:
+
+I used a threshold of 0.3 during the training. I will set the dropout flag to DROPOUT. Then during the test
+i will create a new threshold parameter 1-0.3 = 0.7. So, during the test phase i will set the dropout flag
+to DROPOUT_TEST and dropout threshold to 0.7.
+
+int activation_flag:= indicates what kind of activation you want to apply. This are the activation can be applied for now:
+```
+#define NO_ACTIVATION 0
+#define SIGMOID 1
+#define RELU 2
+#define SOFTMAX 3
+#define TANH 4
+#define LEAKY_RELU 5
+```
+
+float dropout_threshold:= is the threshold used during the dropout.
