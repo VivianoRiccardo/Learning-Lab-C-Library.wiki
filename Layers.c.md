@@ -97,7 +97,7 @@ If you want to save you fully connected layer in a .bin file, you can do that wi
 void save_fcl(fcl* f, int n)
 ```
 
-The f layer will be save on a file named as n.bin where n is a number that will be converted in string format.
+The f layer will be saved on a file named as n.bin where n is a number that will be converted in string format.
 To Load you fcl* layer:
 ```
 fcl* load_fcl(FILE* fr)
