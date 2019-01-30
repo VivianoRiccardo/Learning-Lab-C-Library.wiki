@@ -150,3 +150,55 @@ int layer:= is the position of this layer inside the network
 int convolutional_flag:= can be set as NO_CONVOLUTION, CONVOLUTION
 
 For the padding, the padding parameters indicate extra dimension per row and column of the output matrix. this extra dimension will be filled with 0s. So for example if i have an output matrix 2x2 with padding = 1 it will be 4x4 with padding = 2 will be 6x6 and so on...
+
+## Structure of Convolutional layers:
+
+```
+typedef struct cl { //convolutional-layers
+    int channels, input_rows, input_cols,layer, convolutional_flag;
+    int kernel_rows, kernel_cols, n_kernels;
+    int stride1_rows, stride1_cols, padding1_rows, padding1_cols;
+    int stride2_rows, stride2_cols, padding2_rows, padding2_cols;
+    int pooling_rows, pooling_cols;
+    int normalization_flag, activation_flag, pooling_flag; // activation flag = 0, no activation, = 1 sigmoid, = 2 relu, pooling flag = 1 max-pooling, = 2 avarage-pooling
+    int rows1, cols1, rows2,cols2;
+    float** kernels; //n_kernels - channels*kernel_rows*kernel_cols
+    float** d_kernels; //n_kernels - channels*kernel_rows*kernel_cols
+    float** d1_kernels; //n_kernels - channels*kernel_rows*kernel_cols
+    float** d2_kernels; //n_kernels - channels*kernel_rows*kernel_cols
+    float* biases; //n_kernels
+    float* d_biases; //n_kernels
+    float* d1_biases; //n_kernels
+    float* d2_biases; //n_kernels
+    float* pre_activation;//n_kernels*((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows)*((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols)
+    float* post_activation;//n_kernels*((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows)*((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols)
+    float* post_normalization;//n_kernels*((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows)*((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols)
+    float* post_pooling;//n_kernels*((((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows) - pooling_rows)/stride2_rows + 1 + 2*padding2_rows)*((((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols) - pooling_cols)/stride2_cols + 1 + 2*padding2_cols)
+    float* temp;//n_kernels*rows1*cols1
+    float* temp2;//n_kernels*rows1*cols1
+    float* temp3;//n_kernels*rows1*cols1
+    float* error2;//channels*input_rows*input_cols
+} cl;
+```
+
+Your weights can be accessed from kernels and same for biases, like with fully-connected layers all the other vectors are used for feed forward, back propagation and gradient descent. The comments next to the vectors are the dimensions
+There are 4 parameters very important:
+
+- rows1
+- cols1
+- rows2
+- cols2
+
+rows1 = ((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows)
+
+cols1 = ((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols)
+
+rows2 = ((((input_rows-kernel_rows)/stride1_rows +1 + 2*padding1_rows) - pooling_rows)/stride2_rows + 1 + 2*padding2_rows)
+
+cols2 = ((((input_cols-kernel_cols)/stride1_cols +1 + 2*padding1_cols) - pooling_cols)/stride2_cols + 1 + 2*padding2_cols)
+
+If there is no convolution (convolutional_flag = NO_CONVOLUTION) then:
+
+rows2 = ((input_rows-pooling_rows)/stride2_rows +1 + 2*padding2_rows)
+
+cols2 = ((input_cols-pooling_cols)/stride2_cols +1 + 2*padding2_cols)
