@@ -129,3 +129,34 @@ If this convolutional layer is the first layer of this residual layer, we must s
 if(k3-count == 0)
                         copy_array(temp->post_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
 ```
+Then we can compute the feed forward between temp and this convolutional layer of the residual one.
+After that we check if we are at the last convolutional layer of the residual structure (k3-count = m->rls[z]->n_cl-1).
+In that case we add in the m->rls[z]->cl_output->pre_activation array the addition between the m->rls[z]->input vector and the output of the last convolutional layer. After that, if we have an activation function in m->rls[z]->cl_output->activation_flag we compute that activation function and store the result in cl_output->post_activation. then we increase k3.
+```
+ff_cl_cl(temp,m->rls[z]->cls[k3-count]);
+                    
+                    if(k3-count == m->rls[z]->n_cl-1){
+                        if(m->rls[z]->cls[k3-count]->pooling_flag)
+                            sum1D(m->rls[z]->input,m->rls[z]->cls[k3-count]->post_pooling,m->rls[z]->cl_output->pre_activation,m->rls[z]->cls[k3-count]->n_kernels*m->rls[z]->cls[k3-count]->rows2*m->rls[z]->cls[k3-count]->cols2);
+                        
+                        else if(m->rls[z]->cls[k3-count]->normalization_flag)
+                            sum1D(m->rls[z]->input,m->rls[z]->cls[k3-count]->post_normalization,m->rls[z]->cl_output->pre_activation,m->rls[z]->cls[k3-count]->n_kernels*m->rls[z]->cls[k3-count]->rows1*m->rls[z]->cls[k3-count]->cols1);
+                        
+                        else if(m->rls[z]->cls[k3-count]->activation_flag)
+                            sum1D(m->rls[z]->input,m->rls[z]->cls[k3-count]->post_activation,m->rls[z]->cl_output->pre_activation,m->rls[z]->cls[k3-count]->n_kernels*m->rls[z]->cls[k3-count]->rows1*m->rls[z]->cls[k3-count]->cols1);
+                        
+                        else
+                            sum1D(m->rls[z]->input,m->rls[z]->cls[k3-count]->pre_activation,m->rls[z]->cl_output->pre_activation,m->rls[z]->cls[k3-count]->n_kernels*m->rls[z]->cls[k3-count]->rows1*m->rls[z]->cls[k3-count]->cols1);
+                        
+                        if(m->rls[z]->cl_output->activation_flag == LEAKY_RELU)
+                            leaky_relu_array(m->rls[z]->cl_output->pre_activation,m->rls[z]->cl_output->post_activation, m->rls[z]->cl_output->n_kernels*m->rls[z]->cl_output->rows1*m->rls[z]->cl_output->cols1);
+                        else if(m->rls[z]->cl_output->activation_flag == RELU)
+                            relu_array(m->rls[z]->cl_output->pre_activation,m->rls[z]->cl_output->post_activation, m->rls[z]->cl_output->n_kernels*m->rls[z]->cl_output->rows1*m->rls[z]->cl_output->cols1);
+                        else if(m->rls[z]->cl_output->activation_flag == SIGMOID)
+                            sigmoid_array(m->rls[z]->cl_output->pre_activation,m->rls[z]->cl_output->post_activation, m->rls[z]->cl_output->n_kernels*m->rls[z]->cl_output->rows1*m->rls[z]->cl_output->cols1);
+                        else if(m->rls[z]->cl_output->activation_flag == TANH)
+                            tanhh_array(m->rls[z]->cl_output->pre_activation,m->rls[z]->cl_output->post_activation, m->rls[z]->cl_output->n_kernels*m->rls[z]->cl_output->rows1*m->rls[z]->cl_output->cols1);
+                    }
+                    
+                    k3++;
+```
