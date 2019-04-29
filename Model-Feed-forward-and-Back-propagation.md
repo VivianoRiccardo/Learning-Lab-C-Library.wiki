@@ -80,3 +80,18 @@ First of all we handle the case where the input is stored in temp and not in a l
 ```
 if(!i)
 ```
+If we are in a fully connected layer, first of all we check that, if this fully connected layer is a layer
+of the model with the softmax activation function and is not the last layer in the model, we return an error,
+because the softmax function should be set only as the last function in a model, then we compute the feed forward
+between temp and the actual layer. After that we can increase k1 to say: ehy we have reached the first fully-connected layer of the model, so in the future we can consider the second one.
+```
+if(m->sla[i][j] == FCLS){
+                    if(m->fcls[k1]->activation_flag == SOFTMAX && i != m->layers-1 && m->sla[i+1][0] != 0){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    ff_cl_fcl(temp,m->fcls[k1]);
+                    k1++;
+                }
+```
