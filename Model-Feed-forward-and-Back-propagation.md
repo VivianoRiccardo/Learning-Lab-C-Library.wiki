@@ -26,3 +26,31 @@ Description:
  * 
  * */
 ```
+
+## Line By Line description:
+
+```
+if(m == NULL)
+    return;
+```
+
+If there is no model passed as parameter the function returns without doing anything.
+
+```
+/* Setting the input inside a convolutional structure*/
+    cl* temp = (cl*)malloc(sizeof(cl));
+    temp->post_activation = (float*)malloc(sizeof(float)*tensor_depth*tensor_i*tensor_j);
+    temp->normalization_flag = NO_NORMALIZATION;
+    temp->pooling_flag = NO_POOLING;
+    temp->activation_flag = SIGMOID;
+    temp->n_kernels = tensor_depth;
+    temp->rows1 = tensor_i;
+    temp->cols1 = tensor_j;
+    copy_array(input,temp->post_activation,tensor_depth*tensor_i*tensor_j);
+```
+
+There are 4 fundamental functions used during the feed forward: fcl_fcl_ff, fcl_cl_ff, cl_fcl_ff, cl_cl_ff.
+These functions compute respectively the feed forward between fully-connected and fully-connected layers,
+fully-connected and convolutional layers, convolutional and fully-connected layers, convolutional and convolutional layers, handling all the cases where there is DROPOUT, NO DROPOUT, DROPOUT_TEST, CONVOLUTION, NO_CONVOLUTION,
+PADDING, POOLING, NORMALIZATION. So, to make the things esier the input is put inside a convolutional layer (temp)
+where is copied in temp->post_activation. the activation flag is set to SIGMOID just to say to the next layer for the feed forward, Ehy, there is an activation in this convolutional layer, so look inside the temp->post_activation array for your input. 
