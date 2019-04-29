@@ -26,8 +26,6 @@ int main(){
     float b1_adam3 = BETA1_ADAM, b2_adam3 = BETA2_ADAM;
     float b1_adam4 = BETA1_ADAM, b2_adam4 = BETA2_ADAM;
     float b1_adam5 = BETA1_ADAM, b2_adam5 = BETA2_ADAM;
-    float b1_adam6 = BETA1_ADAM, b2_adam6 = BETA2_ADAM;
-    float b1_adam7 = BETA1_ADAM, b2_adam7 = BETA2_ADAM;
     int i,j;
     
     float** input = (float**)malloc(sizeof(float*)*n_instances);
