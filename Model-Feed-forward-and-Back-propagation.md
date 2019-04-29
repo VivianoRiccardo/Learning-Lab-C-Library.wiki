@@ -165,3 +165,36 @@ Then we consider the case where the input doesn't come from temp, but from a lay
 ```
 else{
 ```
+
+Like before we check if we are in a fully-connected, convolutional or residual layer, and then we consider the layer before as input. for the layer before we must also check if is fully-connected, convolutional or residual as well.
+For the cycle to take the right convolutional layer inside the right residual structure we consider k3-1 because if we have already met it, then k3 has been increased. Since we are in a fully connected one, we can assume that if the last layer was a RLS then that residual structure is ended and we consider as input cl_output 
+```
+if(m->sla[i][j] == FCLS){
+                    if(m->fcls[k1]->activation_flag == SOFTMAX && i != m->layers-1 && m->sla[i+1][0] != 0){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    if(m->sla[i-1][0] == FCLS){
+                        ff_fcl_fcl(m->fcls[k1-1],m->fcls[k1]);
+                    }
+                    
+                    else if(m->sla[i-1][0] == CLS){
+                        ff_cl_fcl(m->cls[k2-1],m->fcls[k1]);
+                    }
+                    
+                    if(m->sla[i-1][0] == RLS){
+                        count2 = 0;
+                        for(z2 = 0; z2 < m->n_rl && count2 <= k3-1; z2++){
+                            count2+=m->rls[z2]->n_cl;
+                        }
+                        z2--;
+                        count2-=m->rls[z2]->n_cl;
+                    
+                        
+                        ff_cl_fcl(m->rls[z2]->cl_output,m->fcls[k1]);
+                    }
+                    
+                    k1++;
+                }
+```
