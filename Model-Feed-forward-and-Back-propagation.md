@@ -366,3 +366,34 @@ Description:
  * 
  * */
 ```
+
+## Line By Line description:
+
+For the first 20 lines is the same of the feed forward function
+```
+if(m == NULL)
+        return NULL;
+        
+    int i,j,z,w,count,count2,z2,k1 = m->n_fcl, k2 = m->n_cl, k3 = 0;
+    for(i = 0; i < m->n_rl; i++){
+        k3+=m->rls[i]->n_cl;
+    }
+ 
+    
+    /* Setting the input inside a convolutional structure*/
+    cl* temp = (cl*)malloc(sizeof(cl));
+    temp->post_activation = (float*)malloc(sizeof(float)*tensor_depth*tensor_i*tensor_j);
+    temp->normalization_flag = NO_NORMALIZATION;
+    temp->pooling_flag = NO_POOLING;
+    temp->activation_flag = SIGMOID;
+    temp->n_kernels = tensor_depth;
+    temp->rows1 = tensor_i;
+    temp->cols1 = tensor_j;
+    copy_array(input,temp->post_activation,tensor_depth*tensor_i*tensor_j);
+```
+
+The double cycle is the same of the feed forward but starts from the end
+```
+for(i = m->layers-1; i >= 0; i--){
+        for(j = 0; j < 1 && m->sla[i][j] != 0; j++){
+```
