@@ -279,3 +279,29 @@ else if(m->sla[i-1][0] == CLS){
                         ff_cl_cl(m->cls[k2-1],m->rls[z]->cls[k3-count]);
                     }
 ```
+If the last layer was a residual layer, if we are at the beginning of the actual residual layer, we store the output in the input vector of the current residual structure, then we compute the feed forward 
+```
+if(m->sla[i-1][0] == RLS){
+                        count2 = 0;
+                        for(z2 = 0; z2 < m->n_rl && count2 <= k3-1; z2++){
+                            count2+=m->rls[z2]->n_cl;
+                        }
+                        
+                        z2--;
+                        count2-=m->rls[z2]->n_cl;
+                        
+                        if(k3-count == 0){
+                            if(m->rls[z2]->cl_output->activation_flag)
+                                copy_array(m->rls[z2]->cl_output->post_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                            else
+                                copy_array(m->rls[z2]->cl_output->pre_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                        }
+                        if(z2!=z){
+                            ff_cl_cl(m->rls[z2]->cl_output,m->rls[z]->cls[k3-count]);
+
+                        }
+                        else{
+                            ff_cl_cl(m->rls[z2]->cls[k3-1-count2],m->rls[z]->cls[k3-count]);
+                        }
+                    }
+```
