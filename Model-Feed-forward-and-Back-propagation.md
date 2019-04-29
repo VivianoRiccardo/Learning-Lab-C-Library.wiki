@@ -337,3 +337,32 @@ At the end of the function we deallocate the initial resources
 free(temp->post_activation);
     free(temp);
 ```
+
+# Model_tensor_input_bp:
+
+The function:
+
+```
+model_tensor_input_bp(model* m, int tensor_depth, int tensor_i, int tensor_j, float* input, float* error, int error_dimension);
+```
+
+Description:
+
+```
+/* This function computes the back-propagation for a model m. each first layer at the index l makes the backprop
+ * from the first layer at the index l+1. if the input is a 1d array then you should split its dimension
+ * in 3 dimension to turn the input in a tensor, for example:
+ * I have an input array of length 59, then i can split this in 3 dimensions: depth = 1, row = 1, cols = 59
+ * 
+ * Input:
+ *             
+ *             @ model* m:= the model with the layers
+ *             @ int tensor_depth:= the depth of the input tensor
+ *             @ int tensor_i:= the number of rows of the tensor
+ *             @ int tensor_j:= the number of columns of the tensor
+ *             @ float* input:= your input array
+ *                @ float* error:= the error of the last layer of the last function computed
+ *                @ int error_dimension:= the dimension of the float* error vector
+ * 
+ * */
+```
