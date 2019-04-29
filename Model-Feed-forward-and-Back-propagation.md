@@ -160,3 +160,8 @@ ff_cl_cl(temp,m->rls[z]->cls[k3-count]);
                     
                     k3++;
 ```
+
+Then we consider the case where the input doesn't come from temp, but from a layer we have already met
+```
+else{
+```
