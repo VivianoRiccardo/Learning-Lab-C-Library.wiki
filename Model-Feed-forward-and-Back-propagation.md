@@ -332,3 +332,8 @@ if(k3-count == m->rls[z]->n_cl-1){
                     
                     k3++;
 ```
+At the end of the function we deallocate the initial resources
+```
+free(temp->post_activation);
+    free(temp);
+```
