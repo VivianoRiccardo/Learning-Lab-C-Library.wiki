@@ -29,13 +29,19 @@ Description:
 
 ## Line By Line description:
 
+
+If there is no model passed as parameter the function returns without doing anything.
+
 ```
 if(m == NULL)
     return;
 ```
 
-If there is no model passed as parameter the function returns without doing anything.
-
+There are 4 fundamental functions used during the feed forward: fcl_fcl_ff, fcl_cl_ff, cl_fcl_ff, cl_cl_ff.
+These functions compute respectively the feed forward between fully-connected and fully-connected layers,
+fully-connected and convolutional layers, convolutional and fully-connected layers, convolutional and convolutional layers, handling all the cases where there is DROPOUT, NO DROPOUT, DROPOUT_TEST, CONVOLUTION, NO_CONVOLUTION,
+PADDING, POOLING, NORMALIZATION. So, to make the things esier the input is put inside a convolutional layer (temp)
+where is copied in temp->post_activation. the activation flag is set to SIGMOID just to say to the next layer for the feed forward, Ehy, there is an activation in this convolutional layer, so look inside the temp->post_activation array for your input.
 ```
 /* Setting the input inside a convolutional structure*/
     cl* temp = (cl*)malloc(sizeof(cl));
@@ -49,8 +55,8 @@ If there is no model passed as parameter the function returns without doing anyt
     copy_array(input,temp->post_activation,tensor_depth*tensor_i*tensor_j);
 ```
 
-There are 4 fundamental functions used during the feed forward: fcl_fcl_ff, fcl_cl_ff, cl_fcl_ff, cl_cl_ff.
-These functions compute respectively the feed forward between fully-connected and fully-connected layers,
-fully-connected and convolutional layers, convolutional and fully-connected layers, convolutional and convolutional layers, handling all the cases where there is DROPOUT, NO DROPOUT, DROPOUT_TEST, CONVOLUTION, NO_CONVOLUTION,
-PADDING, POOLING, NORMALIZATION. So, to make the things esier the input is put inside a convolutional layer (temp)
-where is copied in temp->post_activation. the activation flag is set to SIGMOID just to say to the next layer for the feed forward, Ehy, there is an activation in this convolutional layer, so look inside the temp->post_activation array for your input. 
+```
+/* apply the feed forward to the model*/
+    for(i = 0; i < m->layers; i++){
+        for(j = 0; j < m->layers && m->sla[i][j] != 0; j++){
+```
