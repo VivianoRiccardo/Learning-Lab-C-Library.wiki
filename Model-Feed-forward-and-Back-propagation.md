@@ -109,7 +109,7 @@ else if(m->sla[i][j] == CLS){
                 }
 ```
 
-If we have reached a residual layer (convolutional layer inside residual structure) we store in z what residual structure of the model we have reached and in k3 - count will be considered the convolutional layer inside that residual structure.
+If we have reached a residual layer (convolutional layer inside residual structure) we store in z what residual structure of the model we have reached and k3 - count will be considered the convolutional layer inside that residual structure.
 Let's make an example.
 We have 2 residual layers each one with 3 convolutional layer and we have already reached the 5° convolutional layer of these 6 convolutional layers, then k3 is set to 5. Now at the 6° convolutional layer we enter in this state (else if)
 and after the cycle count will be set to 6 and z to 2. then z--, so z = 1 and count = 6-3 = 3, then k3 - count = 5 -3 = 2. so m->rls[z]->cls[k3-count] = last convolutional layer of the second residual layer of the model => the 6° total convolutional layer of the residual layers.
@@ -122,4 +122,10 @@ else if(m->sla[i][j] == RLS){
                     
                     z--;
                     count-=m->rls[z]->n_cl;
+```
+
+If this convolutional layer is the first layer of this residual layer, we must save the Input to add in a second time to the output of the last convolutional layer of this residual one.
+```
+if(k3-count == 0)
+                        copy_array(temp->post_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
 ```
