@@ -70,3 +70,8 @@ model* m is a model with 6 total layers, 2 convolutional layers inside residual 
     for(i = 0; i < m->layers; i++){
         for(j = 0; j < m->layers && m->sla[i][j] != 0; j++){
 ```
+
+First of all we handle the case where the input is stored in temp and not in a layer inside the model:
+```
+if(!i)
+```
