@@ -230,3 +230,30 @@ else if(m->sla[i][j] == CLS){
                     k2++;
                 }
 ```
+
+If we are in a residual layer and the layer before was a fully connected one, then we must consider different ways to handle the feed forward. First of all if we are at the beginning of the residual layer and the layer before was a fully connected layer with dropout and activation function then we compute the dropout between the mask and the post activation array of the fully-connected layer, storing the result in the input vector of the residual structure. if there isn't an activation function, the dropout is applied between the dropout mask and the pre activation array. Otherwise, if there is no dropout, we copy the output of the fully connected layer in the input vector of the residual structure, then we compute the feed forward
+
+```
+if(m->sla[i-1][0] == FCLS){
+                        if(k3-count == 0){
+                            if(m->fcls[k1-1]->dropout_flag){
+                                if(m->fcls[k1-1]->activation_flag){
+                                    dot1D(m->fcls[k1-1]->post_activation,m->fcls[k1-1]->dropout_mask,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                                }
+                                else{
+                                    dot1D(m->fcls[k1-1]->pre_activation,m->fcls[k1-1]->dropout_mask,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                                }
+                            }
+                            else{
+                                if(m->fcls[k1-1]->activation_flag){
+                                    copy_array(m->fcls[k1-1]->post_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                                }
+                                else{
+                                    copy_array(m->fcls[k1-1]->pre_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                                }
+                            }
+                        }
+                    
+                        ff_fcl_cl(m->fcls[k1-1],m->rls[z]->cls[k3-count]);
+                    }
+```
