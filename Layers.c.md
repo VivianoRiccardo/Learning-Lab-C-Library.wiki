@@ -220,3 +220,40 @@ To Load you cl* layer:
 ```
 cl* load_cl(FILE* fr)
 ```
+
+# Residual Layers
+
+Residual layers are composed by 1 or more convolutional layers and at the end of the feed forward of the residual layer, if the feed forward has been computed through the "model_tensor_input_feed_forward" function, then the input state of the residual layer will be added to the last convolutional layer of this residual. After that there will be an
+activation function (RELU as default) to this new output. 
+
+# Initialization of the Residual layer
+
+```
+rl* residual(int channels, int input_rows, int input_cols, int n_cl, cl** cls);
+```
+
+int channels:= is the channel input of the first convolutional layer inside the residual layer
+
+int input_rows:= is the input rows of the first convolutional layer inside the residual layer
+
+int input cols:= is the input columns of the first convolutional layer inside the residual layer
+
+int n_cl:= is the number of convolutional layer inside the residual layer
+
+cl** cls:= is the convolutional layers
+
+## Structure of Residual layer
+
+```
+typedef struct rl { //residual-layers
+    int channels, input_rows, input_cols, n_cl;
+    float* input;
+    cl* cl_output;
+    cl** cls;
+} rl;
+```
+
+the float* input vector is the input given to the first convolutional layer. it will be saved to be added in a second time during the feed forward. the output given from the addition between the output of the last convolutional layer and
+the input stored in float* input is saved in cl_output->post_activation, if there is any activation in cl_output->activation_flag, otherwise is stored in cl_output->pre_activation. the default activation_flag is RELU, but you can change this activation setting
+
+your_residual_layer->cl_output->activation_flag = SIGMOID // RELU // TANH // LEAKY_RELU // NO_ACTIVATION
