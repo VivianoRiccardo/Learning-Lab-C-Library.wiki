@@ -37,6 +37,11 @@ if(m == NULL)
     return;
 ```
 
+k1, k2 and k3 are useful during the feed forward to remember respectively what fully-connected, convolutional, residual layer we have reached in the model.
+
+```
+int i,j,z,w,count,count2,z2,k1 = 0, k2 = 0, k3 = 0;
+```
 There are 4 fundamental functions used during the feed forward: fcl_fcl_ff, fcl_cl_ff, cl_fcl_ff, cl_cl_ff.
 These functions compute respectively the feed forward between fully-connected and fully-connected layers,
 fully-connected and convolutional layers, convolutional and fully-connected layers, convolutional and convolutional layers, handling all the cases where there is DROPOUT, NO DROPOUT, DROPOUT_TEST, CONVOLUTION, NO_CONVOLUTION,
