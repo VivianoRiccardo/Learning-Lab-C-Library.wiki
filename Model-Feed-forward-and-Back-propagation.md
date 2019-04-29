@@ -470,3 +470,4 @@ derivative_relu_array(m->rls[z2]->cl_output->pre_activation,m->rls[z2]->cl_outpu
 dot1D(m->rls[z2]->cl_output->temp3,error,new_error,m->rls[z2]->cl_output->n_kernels*m->rls[z2]->cl_output->rows1*m->rls[z2]->cl_output->cols1);
 ```
 
+Another possible issue: you should not free the returning errors of the model, 'cause they are arrays associated with the layer structures.
