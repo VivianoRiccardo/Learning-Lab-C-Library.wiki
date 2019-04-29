@@ -95,3 +95,16 @@ if(m->sla[i][j] == FCLS){
                     k1++;
                 }
 ```
+Same if we reach a convolutional layer, the difference is that the softmax function should not be applied and we increase k2 instead of k1.
+
+```
+else if(m->sla[i][j] == CLS){
+                    if(m->cls[k2]->activation_flag == SOFTMAX){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    ff_cl_cl(temp,m->cls[k2]);
+                    k2++;
+                }
+```
