@@ -462,3 +462,11 @@ if(m->sla[i][j] == FCLS){
                     
                 }
 ```
+
+So pay attention: if you have a model that ends with a residual layer, the model tensor input bp function will consider the error passed as parameter, as the error of the addition between the last convolutional layer and the input of the residual layer, instead of the error of the activation function (if there is anyone) of that addition. So what you need is taking the error that you want to pass as parameter, and if the residual layer computes an activation function after the addition you have to compute the new error manually, for example:
+the residual layer computes the RELU function? you take your error and 
+```
+derivative_relu_array(m->rls[z2]->cl_output->pre_activation,m->rls[z2]->cl_output->temp3,m->rls[z2]->cl_output->n_kernels*m->rls[z2]->cl_output->rows1*m->rls[z2]->cl_output->cols1);
+dot1D(m->rls[z2]->cl_output->temp3,new_error,m->rls[z2]->cl_output->temp,m->rls[z2]->cl_output->n_kernels*m->rls[z2]->cl_output->rows1*m->rls[z2]->cl_output->cols1);
+```
+
