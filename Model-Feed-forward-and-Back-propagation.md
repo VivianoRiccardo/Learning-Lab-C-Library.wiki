@@ -198,3 +198,35 @@ if(m->sla[i][j] == FCLS){
                     k1++;
                 }
 ```
+
+Same if we are in a convolutional layer
+```
+else if(m->sla[i][j] == CLS){
+                    if(m->cls[k2]->activation_flag == SOFTMAX){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    if(m->sla[i-1][0] == FCLS){
+                        ff_fcl_cl(m->fcls[k1-1],m->cls[k2]);
+                    }
+                    
+                    else if(m->sla[i-1][0] == CLS){
+                        ff_cl_cl(m->cls[k2-1],m->cls[k2]);
+                    }
+                    
+                    if(m->sla[i-1][0] == RLS){
+                        count2 = 0;
+                        for(z2 = 0; z2 < m->n_rl && count2 <= k3-1; z2++){
+                            count2+=m->rls[z2]->n_cl;
+                        }
+                        
+                        z2--;
+                        count2-=m->rls[z2]->n_cl;
+                    
+                        
+                        ff_cl_cl(m->rls[z2]->cl_output,m->cls[k2]);
+                    }
+                    k2++;
+                }
+```
