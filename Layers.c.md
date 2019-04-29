@@ -257,3 +257,22 @@ the float* input vector is the input given to the first convolutional layer. it 
 the input stored in float* input is saved in cl_output->post_activation, if there is any activation in cl_output->activation_flag, otherwise is stored in cl_output->pre_activation. the default activation_flag is RELU, but you can change this activation setting
 
 your_residual_layer->cl_output->activation_flag = SIGMOID // RELU // TANH // LEAKY_RELU // NO_ACTIVATION
+
+
+## Free the space allocated by Residual layer, and save Residual layer
+
+If you want to deallocate the space occupied by the Residual layer you can do that with 
+```
+void free_residual(rl* r)
+```
+
+If you want to save your residual layer in a .bin file, you can do that with:
+```
+void save_rl(rl* r, int n)
+```
+
+The r layer will be saved on a file named as n.bin where n is a number that will be converted in string format.
+To Load you rl* layer:
+```
+rl* load_rl(FILE* fr)
+```
