@@ -397,3 +397,68 @@ The double cycle is the same of the feed forward but starts from the end
 for(i = m->layers-1; i >= 0; i--){
         for(j = 0; j < 1 && m->sla[i][j] != 0; j++){
 ```
+
+Handling first the case where we are at the initial layer of the network
+```
+if(!i)
+```
+
+we compute the backpropagation according to our current layer, that can be fully connected, convolutional and residual.
+In the case of residual layer, the error coming from above is the error of the addition between the final convolutional output of the residual layer and the input, at the end we sum the errors.
+
+```
+if(m->sla[i][j] == FCLS){
+                    k1--;
+                    if(m->fcls[k1]->activation_flag == SOFTMAX && i != m->layers-1 && m->sla[i+1][0] != 0){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    error1 = bp_cl_fcl(temp,m->fcls[k1],error1);
+                    
+                }
+                
+                else if(m->sla[i][j] == CLS){
+                    k2--;
+                    if(m->cls[k2]->activation_flag == SOFTMAX){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    error1 = bp_cl_cl(temp,m->cls[k2],error1);
+                    
+                    
+                }
+                
+                else if(m->sla[i][j] == RLS){
+                    k3--;
+                    count = 0;
+                    for(z = 0; z < m->n_rl && count <= k3; z++){
+                        count+=m->rls[z]->n_cl;
+                    }
+                    
+                    z--;
+                    count-=m->rls[z]->n_cl;
+                    
+                    if(k3-count == m->rls[z]->n_cl-1){
+                        error_residual = error1; 
+                    }
+                    
+                    if(m->rls[z]->cls[k3-count]->activation_flag == SOFTMAX){
+                        fprintf(stderr,"Error: the softmax can be applied only on the last fully-connected layers\n");
+                        exit(1);
+                    }
+                    
+                    
+                    
+                    error1 = bp_cl_cl(temp,m->rls[z]->cls[k3-count],error1);
+                    
+                    
+                    if(k3-count == 0)
+                        sum1D(error1,error_residual,error1,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                    
+                    
+                    
+                    
+                }
+```
