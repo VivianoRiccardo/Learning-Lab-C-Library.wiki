@@ -55,6 +55,16 @@ where is copied in temp->post_activation. the activation flag is set to SIGMOID 
     copy_array(input,temp->post_activation,tensor_depth*tensor_i*tensor_j);
 ```
 
+There is a double cycle "for". There is a double cycle but the time is set to O(m->layers). The double cycle
+is set only because you can have multiple layers at the same level, for example you can have 2 layers with the 
+layer param set to the same number. you must pay attention to this form, because the feed forward is computed
+only considering as input the first layer before the actual one. is not recommended having multiple layers at the same
+level, if you want a ramification for the feed forward and backpropagation is recommended using multiple models.
+The sla matrix says: Ehy i'm a matrix of m->layers*m->layers, a generic sla[i][j] is set to 0 if there are no layers,
+otherwise is set to FCLS, CLS or RLS flag, here an example:
+
+model* m is a model with 6 total layers, 2 convolutional layers inside residual layer, 2 convolutional layers and 2 fully-connected layers, then, sla[0][0] = RLS, sla[0][1] = 0, sla[0][2] = 0, sla[0][3] = 0, sla[0][4] = 0, sla[0][5] = 0, sla[1][0] = RLS, sla[1][1] = 0, sla[1][2] = 0, sla[1][3] = 0, sla[1][4] = 0, sla[1][5] = 0, sla[2][0] = CLS, sla[1][1] = 0, sla[1][2] = 0, sla[1][3] = 0, sla[1][4] = 0, sla[1][5] = 0, sla[2][0] = CLS, sla[2][1] = 0, sla[2][2] = 0, sla[2][3] = 0, sla[2][4] = 0, sla[2][5] = 0, sla[3][0] = CLS, sla[3][1] = 0, sla[3][2] = 0, sla[3][3] = 0, sla[3][4] = 0, sla[3][5] = 0, sla[4][0] = FCLS, sla[4][1] = 0, sla[4][2] = 0, sla[4][3] = 0, sla[4][4] = 0, sla[4][5] = 0, sla[5][0] = FCLS, sla[5][1] = 0, sla[5][2] = 0, sla[5][3] = 0, sla[5][4] = 0, sla[5][5] = 0,
+
 ```
 /* apply the feed forward to the model*/
     for(i = 0; i < m->layers; i++){
