@@ -257,3 +257,25 @@ if(m->sla[i-1][0] == FCLS){
                         ff_fcl_cl(m->fcls[k1-1],m->rls[z]->cls[k3-count]);
                     }
 ```
+
+In the case that the last layer was a convolutional layer we consider if the output comes from post normalization, post pooling, post activation or pre activation, and we copy it in the input vector of the residual structure.
+```
+else if(m->sla[i-1][0] == CLS){
+                        if(k3-count == 0){
+                            if(m->cls[k2-1]->pooling_flag){
+                                copy_array(m->cls[k2-1]->post_pooling,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                            }
+                            else if(m->cls[k2-1]->normalization_flag){
+                                copy_array(m->cls[k2-1]->post_normalization,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                            }
+                            
+                            else if(m->cls[k2-1]->activation_flag){
+                                copy_array(m->cls[k2-1]->post_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);
+                            }
+                            else{
+                                copy_array(m->cls[k2-1]->pre_activation,m->rls[z]->input,m->rls[z]->channels*m->rls[z]->input_rows*m->rls[z]->input_cols);                                
+                            }
+                        }
+                        ff_cl_cl(m->cls[k2-1],m->rls[z]->cls[k3-count]);
+                    }
+```
