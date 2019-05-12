@@ -26,6 +26,8 @@ int main(){
     float b1_adam3 = BETA1_ADAM, b2_adam3 = BETA2_ADAM;
     float b1_adam4 = BETA1_ADAM, b2_adam4 = BETA2_ADAM;
     float b1_adam5 = BETA1_ADAM, b2_adam5 = BETA2_ADAM;
+    float b1_adam6 = BETA1_ADAM, b2_adam6 = BETA2_ADAM;
+    float b1_adam7 = BETA1_ADAM, b2_adam7 = BETA2_ADAM;
     int i,j;
     
     float** input = (float**)malloc(sizeof(float*)*n_instances);
@@ -181,6 +183,9 @@ int main(){
         batch_normalization_back_prop(batch_size,input_vectors3,b1[2]->temp_vectors, b1[2]->vector_dim, b1[2]->gamma, b1[2]->beta, b1[2]->mean, b1[2]->var,error,b1[2]->d_gamma, b1[2]->d_beta,b1[2]->error2, b1[2]->temp1,b1[2]->temp2, b1[2]->epsilon);
         
         for(j = 0; j < batch_size; j++){
+            // Computing derivative leaky relu
+            derivative_relu_array(batch_m3[j]->rls[0]->cl_output->pre_activation,batch_m3[j]->rls[0]->cl_output->temp3,b1[2]->vector_dim);
+            dot1D(batch_m3[j]->rls[0]->cl_output->temp3,b1[2]->error2[j],batch_m3[j]->rls[0]->cl_output->temp,b1[2]->vector_dim);
             error[j] = model_tensor_input_bp(batch_m3[j],batch_m3[j]->cls[0]->channels,batch_m3[j]->cls[0]->input_rows,batch_m3[j]->cls[0]->input_cols,b1[1]->outputs[j], batch_m3[j]->rls[0]->cl_output->temp, batch_m3[j]->rls[0]->cl_output->n_kernels*batch_m3[j]->rls[0]->cl_output->rows1*batch_m3[j]->rls[0]->cl_output->cols1);
         }
         
@@ -262,4 +267,5 @@ int main(){
     
     // The errors are not freed
 }
+
 ```
