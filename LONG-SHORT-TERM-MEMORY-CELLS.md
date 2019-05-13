@@ -1,4 +1,4 @@
-# Here some tricks to know to set up a recurrent model:
+# Here some tricks to know how to use a recurrent model:
 
 - each lstm cell computes the following calculations:
 
