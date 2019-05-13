@@ -7,7 +7,7 @@
   <img src="https://wikimedia.org/api/rest_v1/media/math/render/svg/2db2cba6a0d878e13932fa27ce6f3fb71ad99cf1" alt="logo">
 </p>
 
-- The size of h_t is the same of x_t to semplify the code, so you have different sizes, just pad. For this reason each W and each U have the dimensions size*size
+- The size of h_t is the same of x_t to semplify the code, so if you have different sizes, just pad. For this reason each W and each U have the dimensions size*size
 
 - after a back propagation passage you can receive as output the tensor dfioc, the partial derivatives of the first lstm cell of f,i,o,c of the picture above.
 
