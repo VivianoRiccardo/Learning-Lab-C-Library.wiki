@@ -11,4 +11,4 @@
 
 - after a back propagation passage you can receive as output the tensor dfioc, the partial derivatives of the first lstm cells in orizontal of the rmodel of f,i,o,c of the picture above.
 
-- if you are using the rmodel in the test mode and you used dropout during the training mode, you have to setup manually (there is a function in utils.c) the dropout mask right and up before the feed forward, according to your dropout threshold used during the training, to shift the output. 
+- if you are using the rmodel in the test mode and you used right dropout during the training mode, remember that the h_t and c_t passed to the function of the feed forward have been deleted according to the dropout function
