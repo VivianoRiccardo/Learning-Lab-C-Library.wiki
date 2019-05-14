@@ -406,12 +406,7 @@ int main(){
         input_vectors2[i] = batch_m2[i]->rls[0]->cl_output->post_activation;
         input_vectors3[i] = batch_m3[i]->rls[0]->cl_output->post_activation;
     }
-    
-    // At the end of the convolutional model we add a recurrent model to predict each box and object in the image
-    // After that we add a last fully connected layers with the output
-    
-    // this 2 networks are applied in another function and file
-    
+  
     int threads = 2;
     /* Training */
     for(i = 0; i < n_instances/batch_size; i++){
