@@ -277,8 +277,6 @@ int main(){
 #include <stdlib.h>
 #include "llab.h"
 
-void read_input_output_from_files(float** input, float** output, int batch_size, char** files, char* directory);
-
 int main(){
     
     /* First model with 6 convolutional layers* */
