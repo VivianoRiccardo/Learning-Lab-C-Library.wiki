@@ -1,4 +1,4 @@
-Tips:
+# Tips:
 
 Your transformer is composed by n transformer encoder and m transformer decoder, n can be different from m. 
 
@@ -14,3 +14,17 @@ Your transformer is composed by n transformer encoder and m transformer decoder,
 </p>
 
 - The initialization of the transformer_decoder structure requires a "encoder_input_dimension" parameter. That parameter indicates the dimension of the second attention mechanism
+
+# How The fully connected dimensions must match with the dimension of the transformer:
+
+You must have a number of fully connected layers for the encoder equals to 3* number of head of the multi-headed attention mechanism.
+the input of each fcl layer must match only the input given during the feed forward and back propagation.
+The output for each fcl layer, must match the input_dimension/n_head given in the initialization.
+
+For the decoder you must have a number of fully connected layers equals to 3*(n_head1+n_head2)
+the first 3*n_head1 fully connected layers are used for the first attention layer, the others for the second one.
+the input of the first 3*n_head1 fcl must match only the dimension of the input given during the feed forward and back propagation.
+The output instead must match the input_dimension/n_head1.
+
+For the fc layers of the second attention layer instead we have a separation.
+The fcls that match this computation: i%3 != 2, which i is the index of the fc layer, must have the input dimension that match the left_dimension, the others the input dimension must match the input_dimension of the decoder. The ouput must match the value encoder_inpu_dimension/n_head2. 
