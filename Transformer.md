@@ -12,3 +12,5 @@ Your transformer is composed by n transformer encoder and m transformer decoder,
 <p align="center">
   <img src="https://i.ibb.co/q0n99Yh/a.png" alt="logo">
 </p>
+
+- The initialization of the transformer_decoder structure requires a "encoder_input_dimension" parameter. That parameter indicates the dimension of the second attention mechanism
