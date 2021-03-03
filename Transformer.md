@@ -29,6 +29,6 @@ The output instead must match the input_dimension/n_head1.
 For the fc layers of the second attention layer instead we have a separation.
 The fcls that match this computation: i%3 != 2, which i is the index of the fc layer, must have the input dimension that match the left_dimension, the others the input dimension must match the input_dimension of the decoder. The ouput must match the value encoder_input_dimension/n_head2.
 
-# What's difference:
+# What's different:
 
 You can have a linear feed forward + activation + other linear in the feed forward passage like in the classic way, but i decided to insert a model structure in that passage, in this way you can use everything a model can offer. For example if you want a convolutional layer + pooling + padding + other residual connections + group normalization + fully connect with dropout and so on... your transformer can have such a structure. Another difference: for the normalization passage, i used the scaled l2 normalization. It's showed that has the same effect of layer normalization and is also faster. Moreover also the linear computation for the attention mechanism is created using fully connected layers so you can add everything a fully connected layer can offer, (even if it should be just a linear passage)
