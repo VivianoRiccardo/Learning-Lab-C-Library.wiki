@@ -15,6 +15,10 @@ Your transformer is composed by n transformer encoder and m transformer decoder,
 
 - The initialization of the transformer_decoder structure requires a "encoder_input_dimension" parameter. That parameter indicates the dimension of the second attention mechanism
 
+- the model inside the decoder and encoder must contain only convolutional layers of kernel_rows and kernel_cols = 1 and n_kernels the number you want.
+
+- The softmax outside the decoder output must be apllied for each token with the same linear function (it is considered as an embedding matrix for the output)
+
 # How The fully connected dimensions must match with the dimension of the transformer:
 
 You must have a number of fully connected layers for the encoder equals to 3* number of head of the multi-headed attention mechanism.
