@@ -21,7 +21,7 @@ Your transformer is composed by n transformer encoder and m transformer decoder,
 
 - the model for the encoder and decoder must be convolutional networks, my advice: channels = 1, rows = the flatten dimension that comes out of the linear after the attention layer, cols = 1, kernel cols = 1, kernel rows = the token dimension of the input for the encoder (not 1 as the paper suggests!) n_kernels whatever you want, stride rows = token dimension of the input, stride cols = 1
 
-- the model after the attentio outputs for decoder and encoder should have only 1 fully connected layer, with normalization if you want and dropout, but you must freeze the biases (training_mode = FREEZE_BIASES)
+- the model after the attention outputs for decoder and encoder should have only 1 fully connected layer, with normalization if you want and dropout, but you must freeze the biases (training_mode = FREEZE_BIASES)
 
 # How The fully connected dimensions must match with the dimension of the transformer:
 
