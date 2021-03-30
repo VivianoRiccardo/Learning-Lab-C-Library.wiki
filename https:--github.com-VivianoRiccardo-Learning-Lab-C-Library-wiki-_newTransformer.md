@@ -1,6 +1,6 @@
 # Tips:
 
-Your transformer is composed by n transformer encoder and m transformer decoder, n can be different from m. 
+Your transformer is composed by n transformer encoders and m transformer decoders, n can be different from m. 
 
 - Each decoder must be connected to, at least, 1 encoder
 - Each decoder can be connected to more than 1 encoder
