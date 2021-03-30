@@ -17,7 +17,11 @@ Your transformer is composed by n transformer encoder and m transformer decoder,
 
 - the model inside the decoder and encoder must contain only convolutional layers of kernel_rows and kernel_cols = 1 and n_kernels the number you want.
 
-- The softmax outside the decoder output must be apllied for each token with the same linear function (it is considered as an embedding matrix for the output)
+- The softmax outside the decoder output must be applied for each token with the same linear function (it is considered as an embedding matrix for the output) (try using a convolutional network then)
+
+- the model for the encoder and decoder must be convolutional networks, my advice: channels = 1, rows = the flatten dimension that comes out of the linear after the attention layer, cols = 1, kernel cols = 1, kernel rows = the token dimension of the input for the encoder (not 1 as the paper suggests!) n_kernels whatever you want, stride rows = token dimension of the input, stride cols = 1
+
+- the model after the attentio outputs for decoder and encoder should have only 1 fully connected layer, with normalization if you want and dropout, but you must freeze the biases (training_mode = FREEZE_BIASES)
 
 # How The fully connected dimensions must match with the dimension of the transformer:
 
