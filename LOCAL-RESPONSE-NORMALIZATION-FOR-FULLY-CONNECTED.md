@@ -4,7 +4,7 @@ A fully connected layer can be seen as a convolutional layer where each kernel h
 - kernel_rows := input_dimension
 - kernel_cols := 1
 
-The number of kernel can be seen as the output of the fully connected layer:
+The number of kernels can be seen as the output of the fully connected layer:
 
 - n_kernels := output_dimension
 
