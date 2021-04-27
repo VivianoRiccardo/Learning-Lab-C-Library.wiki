@@ -1,0 +1,1 @@
+don't use it, use instead adaptive gradient clipping + a regulization technique
